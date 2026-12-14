@@ -11,8 +11,10 @@
   --papel-osc: #ece1d1;
   --tinta: #2d4a3e;
   --tinta-suave: #587364;
-  --verde: #6f9672;
-  --verde-claro: #c8dabd;
+  --verde: #598b63;
+  --verde-osc: #3f6e49;
+  --verde-claro: #c2dec0;
+  --verde-suave: #e5f1e2;
   --rosa: #f3a9ba;
   --rosa-osc: #d45f7b;
   --rosa-claro: #fbe0e6;
@@ -97,11 +99,13 @@ code {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--tinta-suave);
-  border-bottom: 1px solid var(--linea);
+  border-top: 3px solid var(--verde);
+  border-bottom: 1px solid color-mix(in oklab, var(--verde) 40%, transparent);
   view-transition-name: cabecera;
 }
 .cabecera-centro {
   display: none;
+  color: var(--verde-osc);
 }
 @media (min-width: 760px) {
   .cabecera-centro {
@@ -127,8 +131,8 @@ code {
   align-items: center;
   gap: 8px;
   padding: 6px clamp(10px, 3vw, 32px);
-  background: var(--papel);
-  border-top: 1px dashed color-mix(in oklab, var(--tinta) 35%, transparent);
+  background: linear-gradient(180deg, var(--papel) 0%, color-mix(in oklab, var(--verde-suave) 35%, var(--papel)) 100%);
+  border-top: 1px dashed color-mix(in oklab, var(--verde) 55%, transparent);
   view-transition-name: pie;
 }
 .pie-boton {
@@ -199,9 +203,11 @@ code {
 .doodle .rc {
   fill: var(--rosa-claro);
 }
-.doodle .v,
-.doodle .vr {
+.doodle .v {
   fill: var(--verde-claro);
+}
+.doodle .vr {
+  fill: #b3d6ae;
 }
 .doodle .papel {
   fill: var(--papel-2);
@@ -288,7 +294,7 @@ code {
   content: "";
   flex: 0 0 48px;
   height: 1px;
-  background: currentColor;
+  background: var(--verde);
 }
 .titulo-seccion {
   margin: 0.35em 0 0.25em;
@@ -423,8 +429,8 @@ code {
   justify-content: space-between;
   gap: 0.4rem 1.4rem;
   padding: 9px 0 8px;
-  border-top: 2.5px solid var(--tinta);
-  border-bottom: 1px solid var(--tinta);
+  border-top: 2.5px solid var(--verde-osc);
+  border-bottom: 1px solid color-mix(in oklab, var(--verde) 50%, transparent);
   font: 500 10.5px var(--mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -483,6 +489,7 @@ code {
 }
 .portada-titulo .l1 {
   display: block;
+  text-shadow: 0.025em 0.025em 0 var(--verde-claro);
 }
 .portada-titulo .l2 {
   position: relative;
@@ -558,8 +565,8 @@ code {
   align-items: center;
   justify-content: space-between;
   padding: 6px 4px 7px;
-  background: var(--rosa-claro);
-  outline: 1px solid var(--tinta);
+  background: var(--verde-suave);
+  outline: 1px solid var(--verde-osc);
   outline-offset: -3px;
 }
 .sello-valor {
@@ -603,7 +610,7 @@ code {
   list-style: none;
   margin: clamp(2rem, 5vw, 3rem) 0 0;
   padding: 0;
-  border-top: 1.5px solid var(--tinta);
+  border-top: 1.5px solid var(--verde-osc);
 }
 .indice-item {
   display: grid;
@@ -649,7 +656,7 @@ code {
 .indice-puntos {
   display: none;
   height: 0;
-  border-bottom: 2px dotted color-mix(in oklab, var(--tinta) 35%, transparent);
+  border-bottom: 2px dotted color-mix(in oklab, var(--verde) 50%, transparent);
   transform: translateY(0.55rem);
 }
 @media (min-width: 760px) {
@@ -668,6 +675,16 @@ code {
 }
 .indice-item:hover .indice-icono .doodle {
   transform: rotate(-10deg) scale(1.12);
+}
+.indice-lista li:nth-child(even) .indice-num {
+  color: var(--verde-osc);
+}
+.indice-lista li:nth-child(even) .indice-titulo {
+  background: linear-gradient(transparent 58%, var(--verde-suave) 58%, var(--verde-suave) 92%, transparent 92%) no-repeat 0 0 / 0% 100%;
+}
+.indice-lista li:nth-child(even) .indice-item:hover .indice-titulo,
+.indice-lista li:nth-child(even) .indice-item:focus-visible .indice-titulo {
+  background-size: 100% 100%;
 }
 .indice-perro {
   margin: clamp(3rem, 7vw, 4.5rem) auto 0;
@@ -702,6 +719,9 @@ code {
   width: 90%;
   translate: -50% 0;
   rotate: -22deg;
+  background:
+    radial-gradient(circle, color-mix(in oklab, var(--verde) 60%, transparent) 1.4px, transparent 1.8px) 0 0 / 9px 9px,
+    color-mix(in oklab, var(--verde-claro) 75%, transparent);
 }
 .carta-cuerpo {
   margin-top: clamp(2rem, 5vw, 3.2rem);
@@ -755,6 +775,7 @@ code {
 }
 .firma-linea {
   font-size: 1.8rem;
+  color: var(--verde-osc);
 }
 .firma-nombre {
   font-size: 3rem;
@@ -805,6 +826,11 @@ code {
   translate: -50% 0;
   rotate: var(--cinta-rot);
 }
+.foto:nth-child(even) .cinta {
+  background:
+    radial-gradient(circle, color-mix(in oklab, var(--verde) 60%, transparent) 1.4px, transparent 1.8px) 0 0 / 9px 9px,
+    color-mix(in oklab, var(--verde-claro) 75%, transparent);
+}
 .foto-boton {
   display: block;
   width: 100%;
@@ -843,7 +869,7 @@ code {
 .tableros {
   margin-top: clamp(2.5rem, 6vw, 4rem);
   padding-top: clamp(2rem, 5vw, 3rem);
-  border-top: 1px dashed color-mix(in oklab, var(--tinta) 35%, transparent);
+  border-top: 1px dashed color-mix(in oklab, var(--verde) 55%, transparent);
 }
 .tableros-titulo {
   margin: 0.45em 0 0;
@@ -906,6 +932,9 @@ a.tablero-card:hover .tablero-pin {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--rosa-osc);
+}
+.tablero-card:nth-child(2n) .tablero-etiqueta {
+  color: var(--verde-osc);
 }
 .tablero-nombre {
   margin: 0;
@@ -1117,6 +1146,21 @@ dialog::backdrop {
   margin-top: 0.15rem;
   font-size: 2.1rem;
 }
+.sobre-item:nth-child(even) .sobre-fondo {
+  box-shadow: 5px 5px 0 var(--verde-claro);
+}
+.sobre-item:nth-child(even) .sobre-solapa .r {
+  fill: var(--verde-claro);
+}
+.sobre-item:nth-child(even) .sobre-sello {
+  background: var(--verde-osc);
+  box-shadow:
+    inset 0 0 0 3px color-mix(in oklab, var(--verde-osc), black 14%),
+    0 2px 0 rgba(45, 74, 62, 0.25);
+}
+.sobre-item:nth-child(even) .sobre-cuando {
+  color: var(--verde-osc);
+}
 .sobre-leida {
   margin: 0.4rem 0 0;
   font: 500 10px var(--mono);
@@ -1228,7 +1272,7 @@ dialog.carta-abierta {
   grid-template-columns: 2.4rem 1fr;
   background: var(--papel-2);
   border: 2px solid var(--tinta);
-  box-shadow: 7px 7px 0 var(--rosa);
+  box-shadow: 7px 7px 0 var(--verde-claro);
 }
 .jcard-lomo {
   display: flex;
@@ -1278,7 +1322,10 @@ dialog.carta-abierta {
 .notas-canciones li {
   counter-increment: cancion;
   padding-top: 0.9rem;
-  border-top: 1px solid var(--linea);
+  border-top: 1px solid color-mix(in oklab, var(--verde) 40%, transparent);
+}
+.notas-canciones li:nth-child(even) .nota-cancion {
+  color: var(--verde-osc);
 }
 .nota-cancion {
   font: 500 11px var(--mono);
@@ -1355,7 +1402,7 @@ dialog.carta-abierta {
   background: var(--papel-2);
   border: 1.5px solid var(--tinta);
   border-radius: 999px;
-  box-shadow: 3px 3px 0 var(--rosa);
+  box-shadow: 3px 3px 0 var(--verde-claro);
   font: 500 10.5px var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1363,7 +1410,7 @@ dialog.carta-abierta {
 }
 .reproductor-boton:hover {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--rosa);
+  box-shadow: 4px 4px 0 var(--verde);
 }
 .reproductor-boton .doodle {
   width: 26px;
@@ -1467,7 +1514,7 @@ dialog.carta-abierta {
   max-width: 30rem;
   margin: clamp(3rem, 7vw, 4.5rem) auto 2.4rem;
   padding-top: 1.1rem;
-  border-top: 1px solid var(--tinta);
+  border-top: 2px solid var(--verde);
   font: 400 11.5px/1.75 var(--mono);
   text-align: left;
   color: var(--tinta-suave);
@@ -1497,14 +1544,14 @@ dialog.carta-abierta {
   gap: 0.55rem;
   padding: 1rem 1.5rem;
   background: var(--papel-2);
-  border: 1.5px dashed color-mix(in oklab, var(--tinta) 45%, transparent);
+  border: 1.5px dashed color-mix(in oklab, var(--verde-osc) 55%, transparent);
   border-radius: 6px;
-  box-shadow: 4px 4px 0 var(--rosa);
+  box-shadow: 4px 4px 0 var(--verde-claro);
   transition: transform 0.35s var(--suave), box-shadow 0.35s var(--suave);
 }
 .cofre-trigger:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--rosa);
+  box-shadow: 6px 6px 0 var(--verde);
 }
 .cofre-svg {
   width: 82px;
