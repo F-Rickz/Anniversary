@@ -75,15 +75,15 @@ export const contenido = {
     tableros: [
       {
         etiqueta: 'Tablero 01',
-        titulo: 'Cómo nos veo a nosotros dos',
-        descripcion: 'Un rincón en Pinterest con todo lo que me recuerda a nosotros.',
-        url: '', // <- pega aquí el enlace del primer tablero de Pinterest
+        titulo: 'Cómo nos veo a nosotros :3',
+        descripcion: 'Todo lo que me recuerda a nosotros.',
+        url: 'https://pin.it/3o3PeCDDg', // <- pega aquí el enlace del primer tablero de Pinterest
       },
       {
         etiqueta: 'Tablero 02',
-        titulo: 'Futuros matching icons',
-        descripcion: 'Ideas de icons para compartir y usar juntos.',
-        url: '', // <- pega aquí el enlace del segundo tablero de Pinterest
+        titulo: ' matching icons',
+        descripcion: 'Ideas de icons para compartir y usar juntos porque los guardo a cada rato.',
+        url: 'https://pin.it/14hMn1MnA', // <- pega aquí el enlace del segundo tablero de Pinterest
       },
     ],
   },
