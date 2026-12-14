@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { contenido } from '../data/contenido'
+import CofreSecreto from '../components/CofreSecreto'
 import { Corazon, Lirio, Salchicha } from '../components/Doodles'
 import { EnlacePagina } from '../components/navegacion'
 
@@ -53,7 +54,9 @@ export default function Fin() {
         <p className="mano firma-nombre">— {yo}</p>
       </div>
 
-      <div className="colofon entra" style={{ '--i': 4 }}>
+      <CofreSecreto />
+
+      <div className="colofon entra" style={{ '--i': 5 }}>
         <p>
           <strong>Colofón.</strong> Esta edición se imprimió en dos tintas, rosa y verde, sobre papel crema.
           El perrito salchicha y los lirios se dibujaron trazo por trazo para esta edición.
@@ -63,7 +66,7 @@ export default function Fin() {
         </p>
       </div>
 
-      <EnlacePagina to="/" className="boton-ticket entra" style={{ '--i': 5 }}>
+      <EnlacePagina to="/" className="boton-ticket entra" style={{ '--i': 6 }}>
         <span>
           volver a la portada <i aria-hidden="true">↺</i>
         </span>

@@ -347,3 +347,39 @@ export function Matasellos({ className = '' }) {
     </svg>
   )
 }
+
+/* --------------------------------------------------------------------------
+   COFRE secreto (página Fin)
+   -------------------------------------------------------------------------- */
+export function Cofre({ abierto = false, className = '' }) {
+  const tapaTransform = abierto ? 'rotate(-24 14 42)' : undefined
+  return (
+    <svg className={`doodle cofre ${className}`} viewBox="0 0 110 92" aria-hidden="true">
+      <g filter={filtro(false)}>
+        {/* tinta rosa (desplazada) */}
+        <g className="riso" transform="translate(3 2.5)">
+          <rect className="r" x="14" y="42" width="82" height="40" rx="5" />
+          <path className="r" d="M12 42 C12 18 98 18 98 42 Z" transform={tapaTransform} />
+        </g>
+
+        {/* tinta verde (trazo) */}
+        <g className="trazo">
+          {abierto && <path className="tf" d="M15 42 L95 42 L91 34 L19 34 Z" opacity=".18" />}
+          <rect className="t" x="14" y="42" width="82" height="40" rx="5" />
+          <path className="t fino" d="M16 62 L94 62" />
+          <rect className="v t fino" x="28" y="42" width="9" height="40" />
+          <rect className="v t fino" x="73" y="42" width="9" height="40" />
+          <rect className="papel t" x="48" y="46" width="14" height="14" rx="2.5" />
+          <circle className="tf" cx="55" cy="52" r="2.2" />
+          <path className="t fino" d="M55 53.5 L55 57" />
+
+          <g transform={tapaTransform}>
+            <path className="t" d="M12 42 C12 18 98 18 98 42 Z" />
+            <path className="t fino" d="M29 42 C29 24 37 24 37 42 M73 42 C73 24 81 24 81 42" />
+            <path className="papel t fino" d="M49 36 L61 36 L60 44 L50 44 Z" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  )
+}

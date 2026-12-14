@@ -128,4 +128,13 @@ export const contenido = {
       `Te amo mi princesa, Felíz aniversario! ❤❤❤ `,
     ],
   },
+
+  /* ---------- Cofre secreto (en la página Fin) ----------
+     Cambia `clave` por la contraseña que quieras (no distingue mayúsculas
+     ni espacios al principio o al final). Las fotos se cargan solas de src/personal. */
+  cofre: {
+    clave: '1412',
+    aviso: 'abrir bajo su propio riesgo',
+    titulo: 'Nuestros hijos van a salir hermosos',
+  },
 }
