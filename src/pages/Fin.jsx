@@ -62,7 +62,7 @@ export default function Fin() {
           El perrito salchicha y los lirios se dibujaron trazo por trazo para esta edición.
         </p>
         <p>
-          Tiraje: 1 ejemplar. Hecho por {yo} para mi niña hermosa, el {fechaLarga}.
+          Tiraje: 1 ejemplar. Hecho por {yo} su futuro esposo para mi niña hermosa, el {fechaLarga}.
         </p>
       </div>
 
