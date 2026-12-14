@@ -76,7 +76,7 @@ export default function Recuerdos() {
                   <span className="tablero-etiqueta">{t.etiqueta}</span>
                   <h3 className="tablero-nombre">{t.titulo}</h3>
                   <p className="tablero-desc">{t.descripcion}</p>
-                  <span className="tablero-cta pendiente">pega el enlace en src/data/contenido.js</span>
+                  <span className="tablero-cta pendiente"></span>
                 </div>
               )
             })}
