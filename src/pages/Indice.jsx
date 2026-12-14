@@ -11,7 +11,7 @@ export default function Indice() {
           Índice
         </h1>
         <p className="mano nota-indice entra" style={{ '--i': 2 }}>
-          (puedes leerlo en orden o saltar, aquí no hay reglas)
+          (puedes leerlo en orden o saltar)
         </p>
       </header>
 

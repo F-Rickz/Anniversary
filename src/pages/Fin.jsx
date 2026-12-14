@@ -4,7 +4,7 @@ import { Corazon, Lirio, Salchicha } from '../components/Doodles'
 import { EnlacePagina } from '../components/navegacion'
 
 export default function Fin() {
-  const { fin, yo, ella, fechaLarga } = contenido
+  const { fin, yo, fechaLarga } = contenido
   const [corazones, setCorazones] = useState([])
   const [mimos, setMimos] = useState(false)
   const id = useRef(0)
@@ -55,12 +55,11 @@ export default function Fin() {
 
       <div className="colofon entra" style={{ '--i': 4 }}>
         <p>
-          <strong>Colofón.</strong> Esta edición se compuso con Fraunces y Newsreader, con notas a mano en
-          Nanum Pen Script. Se imprimió en dos tintas, rosa y verde, sobre papel crema. El perrito salchicha y
-          los lirios se dibujaron trazo por trazo para esta edición.
+          <strong>Colofón.</strong> Esta edición se imprimió en dos tintas, rosa y verde, sobre papel crema.
+          El perrito salchicha y los lirios se dibujaron trazo por trazo para esta edición.
         </p>
         <p>
-          Tiraje: 1 ejemplar. Hecho por {yo} para {ella}, el {fechaLarga}.
+          Tiraje: 1 ejemplar. Hecho por {yo} para mi niña hermosa, el {fechaLarga}.
         </p>
       </div>
 

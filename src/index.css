@@ -741,17 +741,9 @@ code {
   transform: rotate(-3deg);
   transform-origin: left top;
 }
-.nota-margen::before {
-  content: "↳ ";
-  font-family: var(--mono);
-  font-size: 0.7em;
-}
 @media (min-width: 900px) {
   .nota-margen {
     margin: 0.3rem 0 0;
-  }
-  .nota-margen::before {
-    content: "← ";
   }
 }
 .firma {

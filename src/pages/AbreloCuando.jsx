@@ -3,12 +3,11 @@ import { contenido } from '../data/contenido'
 import { ICONOS } from '../components/Doodles'
 
 const ROT = [-1.6, 1.2, 1.8, -1.2]
-const CLAVE = 'aniversario-cartas-leidas'
 
-function Sobre({ carta, abierto, leida, onAbrir, rot }) {
+function Sobre({ carta, abierto, onAbrir, rot }) {
   const Sello = ICONOS[carta.sello] ?? ICONOS.lirio
   return (
-    <li className={`sobre-item entra${leida ? ' leida' : ''}`} style={{ '--rot': `${rot}deg` }}>
+    <li className="sobre-item entra" style={{ '--rot': `${rot}deg` }}>
       <button className={`sobre${abierto ? ' abierto' : ''}`} onClick={onAbrir} aria-label={`Abrir carta: ábrelo cuando ${carta.cuando}`}>
         <span className="sobre-fondo" />
         <span className="sobre-carta" />
@@ -31,7 +30,6 @@ function Sobre({ carta, abierto, leida, onAbrir, rot }) {
       </button>
       <p className="sobre-k">Ábrelo cuando…</p>
       <p className="mano sobre-cuando">{carta.cuando}</p>
-      {leida && <p className="sobre-leida">ya la leíste ✓</p>}
     </li>
   )
 }
@@ -40,13 +38,6 @@ export default function AbreloCuando() {
   const { abreloCuando, yo } = contenido
   const [abriendo, setAbriendo] = useState(null)
   const [leyendo, setLeyendo] = useState(null)
-  const [leidas, setLeidas] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem(CLAVE)) ?? []
-    } catch {
-      return []
-    }
-  })
   const dialogo = useRef(null)
 
   useEffect(() => {
@@ -61,11 +52,6 @@ export default function AbreloCuando() {
   }, [leyendo])
 
   const cerrar = () => {
-    if (leyendo && !leidas.includes(leyendo)) {
-      const nuevas = [...leidas, leyendo]
-      setLeidas(nuevas)
-      localStorage.setItem(CLAVE, JSON.stringify(nuevas))
-    }
     setLeyendo(null)
     setAbriendo(null)
   }
@@ -91,7 +77,6 @@ export default function AbreloCuando() {
             carta={c}
             rot={ROT[i % ROT.length]}
             abierto={abriendo === c.id}
-            leida={leidas.includes(c.id)}
             onAbrir={() => setAbriendo(c.id)}
           />
         ))}

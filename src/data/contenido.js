@@ -18,15 +18,15 @@ import fotoAbrazo from '../icons/sss.jpg'
 
 export const contenido = {
   /* ---------- Datos generales ---------- */
-  ella: 'mi amor', //            <- su nombre o su apodo
-  yo: 'Diego',
+  ella: 'mi niña', //            <- su nombre o su apodo
+  yo: 'Ricardo',
   fechaCorta: '14 · 12',
   fechaLarga: '14 de diciembre de 2026',
 
   /* ---------- Spotify ----------
      En Spotify: abre la playlist → ··· → Compartir → Copiar enlace.
      Pega aquí el enlace completo (o solo el ID). Déjalo vacío si aún no está. */
-  spotifyPlaylist: '',
+  spotifyPlaylist: 'https://open.spotify.com/playlist/4XBBF6qPUpYmqr32cxtSDb?si=6KGN0Q__Rfq4_kGny5F7Ew&utm_source=copy-link&pi=AYgrEtNaTGqTy&sci=spotify%3Acard-config%3A6Fcj6DPmOZaQeWhc8YHbNz',
 
   /* ---------- Portada ---------- */
   portada: {
@@ -63,7 +63,7 @@ export const contenido = {
      (ideal para dibujos con fondo blanco). */
   recuerdos: {
     titulo: 'Recuerdos',
-    bajada: 'un pequeño archivo de lo nuestro',
+    bajada: 'esto puede ir creciendo...',
     fotos: [
       { src: fotoDandelions, pie: 'i feel okay when i see you smile', alt: 'Ilustración: una chica riendo mientras acaricia la cabeza de un chico' },
       { src: fotoMinecraft, pie: 'nosotros, versión cubo', alt: 'Pareja dibujada sobre un paisaje de Minecraft con girasoles' },
@@ -113,7 +113,7 @@ export const contenido = {
   /* ---------- Lado A · Playlist ---------- */
   playlist: {
     titulo: 'Nuestra playlist',
-    bajada: 'dale play y sigue leyendo: la música te acompaña por todas las páginas',
+    bajada: 'dale play y sigue leyendo <3',
     etiqueta: 'lado A · nosotros',
     // Opcional: por qué elegiste algunas canciones (puedes borrar o añadir)
     notas: [
