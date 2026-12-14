@@ -383,3 +383,25 @@ export function Cofre({ abierto = false, className = '' }) {
     </svg>
   )
 }
+
+/* --------------------------------------------------------------------------
+   CHINCHETA (para los tableros de Pinterest)
+   -------------------------------------------------------------------------- */
+export function Chincheta({ className = '' }) {
+  return (
+    <svg className={`doodle ${className}`} viewBox="0 0 36 42" aria-hidden="true">
+      <g filter={filtro(false)}>
+        <g className="riso" transform="translate(2 1.8)">
+          <circle className="r" cx="18" cy="12" r="8.5" />
+          <ellipse className="r" cx="18" cy="21" rx="10" ry="4" />
+        </g>
+        <g className="trazo">
+          <path className="t" d="M18 24 L18 39" />
+          <ellipse className="v t" cx="18" cy="20.5" rx="10" ry="4.2" />
+          <path className="t" d="M13 18 L12 11 C12 6 24 6 24 11 L23 18" />
+          <ellipse className="r t" cx="18" cy="9" rx="7.5" ry="4" />
+        </g>
+      </g>
+    </svg>
+  )
+}

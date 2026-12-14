@@ -72,6 +72,20 @@ export const contenido = {
       { src: fotoCaminata, pie: 'Aunque no estás conmigo, te llevo a todos lados a donde voy', alt: 'Pareja caminando de noche por una calle' },
       { src: fotoAbrazo, pie: 'Aunque aveces da miedo, porque no quiero soltarte...', alt: 'Dibujo de dos personajes abrazándose', tipo: 'sticker' },
     ],
+    tableros: [
+      {
+        etiqueta: 'Tablero 01',
+        titulo: 'Cómo nos veo a nosotros dos',
+        descripcion: 'Un rincón en Pinterest con todo lo que me recuerda a nosotros.',
+        url: '', // <- pega aquí el enlace del primer tablero de Pinterest
+      },
+      {
+        etiqueta: 'Tablero 02',
+        titulo: 'Futuros matching icons',
+        descripcion: 'Ideas de icons para compartir y usar juntos.',
+        url: '', // <- pega aquí el enlace del segundo tablero de Pinterest
+      },
+    ],
   },
 
   /* ---------- Capítulo III · Ábrelo cuando… ----------

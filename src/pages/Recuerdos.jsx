@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { contenido } from '../data/contenido'
-import { Asterisco } from '../components/Doodles'
+import { Asterisco, Chincheta } from '../components/Doodles'
 
 const ROT = [-2.4, 1.8, -1.1, 2.2, -1.7, 1.3, -2, 1.5]
 
@@ -48,6 +48,41 @@ export default function Recuerdos() {
           </figure>
         ))}
       </div>
+
+      {recuerdos.tableros?.length > 0 && (
+        <div className="tableros entra" style={{ '--i': fotos.length + 3 }}>
+          <p className="kicker">Tableros · Pinterest</p>
+          <h2 className="tableros-titulo">Nuestros tableros</h2>
+          <div className="tableros-grid">
+            {recuerdos.tableros.map((t, i) => {
+              const enlace = t.url?.trim()
+              return enlace ? (
+                <a
+                  key={i}
+                  href={enlace}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tablero-card"
+                >
+                  <Chincheta className="tablero-pin" />
+                  <span className="tablero-etiqueta">{t.etiqueta}</span>
+                  <h3 className="tablero-nombre">{t.titulo}</h3>
+                  <p className="tablero-desc">{t.descripcion}</p>
+                  <span className="tablero-cta">abrir en Pinterest ↗</span>
+                </a>
+              ) : (
+                <div key={i} className="tablero-card pendiente">
+                  <Chincheta className="tablero-pin" />
+                  <span className="tablero-etiqueta">{t.etiqueta}</span>
+                  <h3 className="tablero-nombre">{t.titulo}</h3>
+                  <p className="tablero-desc">{t.descripcion}</p>
+                  <span className="tablero-cta pendiente">pega el enlace en src/data/contenido.js</span>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
 
       <dialog
         ref={dialogo}
