@@ -39,7 +39,7 @@ export default function Recuerdos() {
             style={{ '--rot': `${ROT[i % ROT.length]}deg`, '--i': i + 3, '--cinta-rot': `${i % 2 ? 4 : -5}deg` }}
           >
             <div className="foto-papel">
-              {f.tipo !== 'sticker' && <span className={`cinta${i % 3 === 1 ? ' verde' : ''}`} aria-hidden="true" />}
+              <span className={`cinta${i % 3 === 1 ? ' verde' : ''}`} aria-hidden="true" />
               <button className="foto-boton" onClick={() => setAbierta(i)} aria-label={`Ver en grande: ${f.pie}`}>
                 <img src={f.src} alt={f.alt} loading="lazy" />
               </button>
