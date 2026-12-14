@@ -19,7 +19,7 @@ import fotoAbrazo from '../icons/sss.jpg'
 export const contenido = {
   /* ---------- Datos generales ---------- */
   ella: 'mi niña', //            <- su nombre o su apodo
-  yo: 'Ricardo',
+  yo: 'Ricky',
   fechaCorta: '14 · 12',
   fechaLarga: '14 de diciembre de 2026',
 
