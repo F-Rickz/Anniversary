@@ -39,7 +39,7 @@ export default function Indice() {
 
       <figure className="indice-perro entra" style={{ '--i': 9 }}>
         <Salchicha largo={260} />
-        <figcaption className="mano">una salchicha muy larga, como mi lista de razones para quererte</figcaption>
+        <figcaption className="mano">un weiner muy largo, como mi lista de razones para quererte</figcaption>
       </figure>
     </section>
   )
