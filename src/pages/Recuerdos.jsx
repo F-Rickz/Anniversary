@@ -8,7 +8,13 @@ export default function Recuerdos() {
   const { recuerdos } = contenido
   const fotos = recuerdos.fotos
   const [abierta, setAbierta] = useState(null)
+  const [cerrando, setCerrando] = useState(false)
   const dialogo = useRef(null)
+  const cierreTimer = useRef(null)
+
+  useEffect(() => {
+    return () => clearTimeout(cierreTimer.current)
+  }, [])
 
   useEffect(() => {
     const d = dialogo.current
@@ -16,6 +22,26 @@ export default function Recuerdos() {
     if (abierta !== null && !d.open) d.showModal()
     if (abierta === null && d.open) d.close()
   }, [abierta])
+
+  const abrirFoto = (i) => {
+    clearTimeout(cierreTimer.current)
+    setCerrando(false)
+    setAbierta(i)
+  }
+
+  const cerrarVisor = () => {
+    if (abierta === null || cerrando) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setAbierta(null)
+      return
+    }
+    setCerrando(true)
+    clearTimeout(cierreTimer.current)
+    cierreTimer.current = setTimeout(() => {
+      setCerrando(false)
+      setAbierta(null)
+    }, 360)
+  }
 
   const mover = (delta) => setAbierta((i) => (i + delta + fotos.length) % fotos.length)
 
@@ -40,7 +66,7 @@ export default function Recuerdos() {
           >
             <div className="foto-papel">
               <span className={`cinta${i % 3 === 1 ? ' verde' : ''}`} aria-hidden="true" />
-              <button className="foto-boton" onClick={() => setAbierta(i)} aria-label={`Ver en grande: ${f.pie}`}>
+              <button className="foto-boton" onClick={() => abrirFoto(i)} aria-label={`Ver en grande: ${f.pie}`}>
                 <img src={f.src} alt={f.alt} loading="lazy" />
               </button>
               <figcaption>{f.pie}</figcaption>
@@ -86,16 +112,23 @@ export default function Recuerdos() {
 
       <dialog
         ref={dialogo}
-        className="visor"
-        onClose={() => setAbierta(null)}
-        onClick={(e) => e.target === e.currentTarget && setAbierta(null)}
+        className={`visor${cerrando ? ' cerrando' : ''}`}
+        onCancel={(e) => {
+          e.preventDefault()
+          cerrarVisor()
+        }}
+        onClose={() => {
+          setCerrando(false)
+          setAbierta(null)
+        }}
+        onClick={(e) => e.target === e.currentTarget && cerrarVisor()}
         onKeyDown={(e) => {
           if (e.key === 'ArrowRight') mover(1)
           if (e.key === 'ArrowLeft') mover(-1)
         }}
       >
         {abierta !== null && (
-          <div className="visor-papel" key={abierta}>
+          <div className="visor-papel">
             <img src={fotos[abierta].src} alt={fotos[abierta].alt} />
             <div className="visor-pie">
               <button className="boton-texto" onClick={() => mover(-1)} aria-label="Anterior">
@@ -106,7 +139,7 @@ export default function Recuerdos() {
                 →
               </button>
             </div>
-            <button className="visor-cerrar boton-texto" onClick={() => setAbierta(null)}>
+            <button className="visor-cerrar boton-texto" onClick={cerrarVisor}>
               cerrar ✕
             </button>
           </div>

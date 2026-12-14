@@ -983,13 +983,62 @@ dialog::backdrop {
   background: color-mix(in oklab, var(--papel) 84%, transparent);
   backdrop-filter: blur(4px);
 }
+dialog.visor::backdrop {
+  animation: visor-fondo-entra 0.4s var(--suave) both;
+}
+dialog.visor.cerrando::backdrop {
+  animation: visor-fondo-sale 0.36s var(--suave) forwards;
+}
 .visor-papel {
   position: relative;
   padding: 12px 12px 0;
   background: var(--papel-2);
   box-shadow: 0 30px 60px -30px rgba(45, 74, 62, 0.6);
   transform: rotate(-0.6deg);
-  animation: entra 0.5s var(--suave);
+  animation: visor-entra 0.42s var(--suave) both;
+}
+dialog.visor.cerrando .visor-papel {
+  animation: visor-sale 0.36s var(--suave) forwards;
+}
+@keyframes visor-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.86) translateY(12px) rotate(-1.6deg);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(-0.6deg);
+    filter: blur(0);
+  }
+}
+@keyframes visor-sale {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(-0.6deg);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.86) translateY(12px) rotate(-1.6deg);
+    filter: blur(3px);
+  }
+}
+@keyframes visor-fondo-entra {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes visor-fondo-sale {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 .visor-papel img {
   display: block;
