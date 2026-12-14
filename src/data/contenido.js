@@ -119,6 +119,9 @@ export const contenido = {
     notas: [
       { cancion: 'Scott and Zelda - BIBI', nota: 'Vos sabes porque está es mi favorita ❤' },
       { cancion: `Maybe It's not our fault - Yerin Baek`, nota: `Por encima de cualquier cosa, siempre te elegire. 🤍` },
+      { cancion: 'Windy summer - Anri', nota: 'Sabes que decirme para subirme el animo c:' },
+      { cancion: `Communication - Junko Yagami`, nota: `Si amarte es facíl, no me puedo imaginar lo tranquilo que es hablar contigo...` },
+      
     ],
   },
 
@@ -135,6 +138,6 @@ export const contenido = {
   cofre: {
     clave: '1412',
     aviso: 'abrir bajo su propio riesgo',
-    titulo: 'Nuestros hijos van a salir hermosos',
+    titulo: 'Nuestros hijos van a salir hermosos eso si xd',
   },
 }
